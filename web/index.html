@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ center_name }} — бот записи</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="{{ center_name }} — на главную">
+        <span class="brand-mark">AI</span>
+        <span class="brand-text">
+          <span class="brand-title">{{ center_name }}</span>
+          <span class="brand-sub">бот записи учеников · демо</span>
+        </span>
+      </a>
+      <div class="top-actions">
+        <span id="mode-pill" class="pill pill-muted"><i class="pill-dot"></i><span id="mode-pill-text">Загрузка…</span></span>
+        <button id="new-student-btn" class="btn btn-ink" type="button" title="Откроет отдельный чат нового ученика в новой вкладке">+ Второй ученик</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="chat-card" aria-label="Чат с ботом записи">
+        <div class="chat-head">
+          <div class="chat-avatar" aria-hidden="true">Б</div>
+          <div class="chat-who">
+            <b>Бот записи</b>
+            <span><i class="online-dot"></i>на связи · отвечает сразу</span>
+          </div>
+          <button id="reset-chat-btn" class="ghost-btn" type="button" title="Начать этот диалог заново">Сбросить чат</button>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        <form id="composer" class="composer" autocomplete="off">
+          <input id="message-input" class="composer-input" type="text" maxlength="1000" placeholder="Напишите сообщение или выберите кнопку…" aria-label="Сообщение боту">
+          <button class="btn btn-accent" type="submit" id="send-btn">Отправить</button>
+        </form>
+      </section>
+
+      <aside class="side">
+        <section class="panel stats-panel">
+          <div class="panel-head">
+            <span class="eyebrow">01 · Таблица «Записи»</span>
+            <span class="live-tag">обновляется ботом</span>
+          </div>
+          <div class="stats" aria-label="Сводка">
+            <div class="stat">
+              <span class="stat-num" id="stat-free">—</span>
+              <span class="stat-label">свободных окон</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num" id="stat-active">—</span>
+              <span class="stat-label">активных записей</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num" id="stat-teachers">—</span>
+              <span class="stat-label">педагогов</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="sheet" aria-label="Записи учеников">
+              <thead>
+                <tr>
+                  <th>№</th>
+                  <th>Дата</th>
+                  <th>Время</th>
+                  <th>Педагог</th>
+                  <th>Предмет</th>
+                  <th>Ученик</th>
+                  <th>Статус</th>
+                </tr>
+              </thead>
+              <tbody id="bookings-body">
+                <tr><td colspan="7" class="empty">Загрузка…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="panel-note" id="mode-note">Демо-режим: данные пишутся в локальную таблицу. При подключении Google Таблиц структура листов та же.</p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <span class="eyebrow">02 · Как проверить «зарезервировано»</span>
+          </div>
+          <ol class="steps">
+            <li>В этом чате выберите «Записаться на занятие» → предмет → время, но <b>не подтверждайте</b> запись. Если бот спросит имя и телефон — введите их и дойдите до кнопки «Подтвердить запись».</li>
+            <li>Нажмите <b>«+ Второй ученик»</b> вверху — откроется новая вкладка с отдельным чатом. Оформите в ней ту же запись до конца.</li>
+            <li>Вернитесь в первую вкладку и нажмите «Подтвердить запись»: бот ответит <b>«Время педагога зарезервировано»</b> и предложит другие свободные окна.</li>
+          </ol>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <span class="eyebrow">03 · Уведомления администратору</span>
+          </div>
+          <div id="events" class="events">
+            <p class="empty">Пока нет событий. Оформите запись — здесь появится уведомление.</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>Учебные данные центра «Маяк» · {{ center_contact }}</span>
+      <span class="footer-right">
+        <span id="footer-mode">Локальное демо · без публичного доступа</span>
+        <a id="settings-link" class="footer-link" href="settings/" hidden>Настройки</a>
+      </span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^api/(message|callback|overview)/?$ api.php?action=$1 [QSA,L]
+  RewriteRule ^telegram/webhook/?$ api.php?action=telegram [QSA,L]
+  RewriteRule ^settings/?$ admin.php [QSA,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
